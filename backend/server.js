@@ -38,7 +38,7 @@ app.use(
   })
 );
 
-app.use(express.static(path.join(__dirname, "../frontend")));
+app.use(express.static(path.join(__dirname, "../frontend/dist")));
 
 app.use("/", moduleRoutes);
 app.use("/", allocateRoutes);
@@ -48,7 +48,7 @@ app.use("/", pdfRoutes);
 
 // Serve the module frontend for any unmatched route.
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend/index.html"));
+  res.sendFile(path.join(__dirname, "../frontend/dist/index.html"));
 });
 
 // Global error handler — never leak stack traces in production.
