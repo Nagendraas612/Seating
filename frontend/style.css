@@ -1,37 +1,57 @@
 /* ============================================================
    AIML Seat Allotment System — style.css
-   Theme: Institutional / Technical — Dark sidebar, clean white main
+   Theme: ICP design tokens — navy / cream / white
    Fonts: Inter (headings/body), JetBrains Mono (code/USN)
+   Status colours (green/amber/red) are only for status badges.
    ============================================================ */
 
 /* ---------- CSS VARIABLES ---------- */
 :root {
-  --bg-main: #f4f5f7;
-  --bg-card: #ffffff;
-  --sidebar-bg: #0d1117;
-  --sidebar-text: #cdd5e0;
-  --sidebar-active: #58a6ff;
-  --sidebar-hover: #1c2230;
-  --accent: #2563eb;
-  --accent-light: #dbeafe;
-  --accent-hover: #1d4ed8;
-  --danger: #dc2626;
+  /* ICP design tokens */
+  --color-cream: #faf7f0;
+  --color-surface: #ffffff;
+  --color-line: #e5e1d6;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-navy-50: #eef2fb;
+  --color-navy-100: #d9e2f5;
+  --color-navy-200: #b3c4ea;
+  --color-navy-500: #2f4fa3;
+  --color-navy-600: #1f3c8a;
+  --color-navy-700: #1a3175;
+  --color-navy-800: #14265c;
+  --color-navy-900: #0d1a40;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+
+  /* Module aliases mapped to the ICP tokens */
+  --bg-main: var(--color-cream);
+  --bg-card: var(--color-surface);
+  --sidebar-bg: var(--color-navy-800);
+  --sidebar-text: var(--color-navy-100);
+  --sidebar-active: var(--color-navy-800);
+  --sidebar-hover: var(--color-navy-700);
+  --accent: var(--color-navy-600);
+  --accent-light: var(--color-navy-50);
+  --accent-hover: var(--color-navy-700);
+  --danger: var(--color-danger);
   --danger-light: #fee2e2;
-  --success: #16a34a;
+  --success: var(--color-success);
   --success-light: #dcfce7;
-  --warning: #d97706;
-  --text-primary: #111827;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --border: #e5e7eb;
-  --border-strong: #d1d5db;
-  --shadow-sm: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
-  --shadow-md: 0 4px 16px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
-  --shadow-lg: 0 10px 40px rgba(0,0,0,.12), 0 4px 12px rgba(0,0,0,.06);
-  --radius: 12px;
-  --radius-sm: 8px;
-  --font-heading: 'Inter', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --warning: var(--color-warning);
+  --text-primary: var(--color-ink);
+  --text-secondary: var(--color-ink-muted);
+  --text-muted: #7c8798;
+  --border: var(--color-line);
+  --border-strong: #d8d1c2;
+  --shadow-sm: 0 1px 3px rgba(20,38,92,.05), 0 1px 2px rgba(20,38,92,.03);
+  --shadow-md: 0 4px 16px rgba(20,38,92,.07), 0 2px 4px rgba(20,38,92,.04);
+  --shadow-lg: 0 10px 40px rgba(13,26,64,.12), 0 4px 12px rgba(13,26,64,.06);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-heading: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
   --sidebar-width: 260px;
   --transition-fast: 150ms ease;
@@ -110,7 +130,7 @@ select:focus-visible {
    ============================================================ */
 .sidebar {
   width: var(--sidebar-width);
-  background: linear-gradient(180deg, #0d1117 0%, #131920 100%);
+  background: var(--color-navy-800);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -130,7 +150,7 @@ select:focus-visible {
 .brand-icon {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, var(--accent) 0%, #3b82f6 100%);
+  background: rgba(255,255,255,.12);
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -150,7 +170,7 @@ select:focus-visible {
 }
 
 .brand-sub {
-  color: rgba(255,255,255,.35);
+  color: var(--color-navy-200);
   font-size: 11px;
   margin-top: 2px;
 }
@@ -200,8 +220,8 @@ select:focus-visible {
 }
 
 .nav-item.active {
-  background: rgba(37,99,235,.2);
-  color: #58a6ff;
+  background: var(--color-surface);
+  color: var(--color-navy-800);
 }
 
 .nav-item.active::before {
@@ -349,7 +369,7 @@ select:focus-visible {
 }
 
 .recent-item:hover {
-  border-color: var(--accent);
+  border-color: var(--color-navy-200);
   box-shadow: var(--shadow-sm);
   transform: translateX(4px);
 }
@@ -444,7 +464,7 @@ select:focus-visible {
 }
 
 .form-hint code {
-  background: #f1f5f9;
+  background: var(--color-navy-50);
   padding: 1px 6px;
   border-radius: 4px;
   font-family: var(--font-mono);
@@ -462,7 +482,7 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
+  background: var(--color-navy-600);
   color: #fff;
   font-weight: 600;
   font-size: 14px;
@@ -470,30 +490,38 @@ select:focus-visible {
   border-radius: var(--radius-sm);
   transition: all var(--transition-normal);
   border: none;
-  box-shadow: 0 1px 3px rgba(37,99,235,.3);
+  box-shadow: 0 1px 3px rgba(31,60,138,.25);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, #3b82f6 0%, var(--accent) 100%);
+  background: var(--color-navy-700);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-md), 0 2px 8px rgba(37,99,235,.3);
+  box-shadow: var(--shadow-md), 0 2px 8px rgba(31,60,138,.22);
 }
 
 .btn-primary:active {
   transform: translateY(0);
 }
 
+.btn-primary:disabled,
+.btn-outline:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 .btn-outline {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: transparent;
-  color: var(--accent);
+  background: var(--color-surface);
+  color: var(--color-navy-600);
   font-weight: 600;
   font-size: 14px;
   padding: 11px 22px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--accent);
+  border: 1px solid var(--color-line);
   transition: all var(--transition-normal);
 }
 
@@ -516,7 +544,7 @@ select:focus-visible {
 .btn-danger:hover { background: var(--danger); color: #fff; }
 
 .btn-edit {
-  background: #f1f5f9;
+  background: var(--color-navy-50);
   color: var(--text-secondary);
   font-weight: 600;
   font-size: 12px;
@@ -650,7 +678,7 @@ select:focus-visible {
 }
 
 .data-table thead {
-  background: #f8fafc;
+  background: var(--color-navy-50);
 }
 
 .data-table th {
@@ -696,7 +724,7 @@ select:focus-visible {
   to { opacity: 1; transform: translateX(0); }
 }
 
-.data-table tbody tr:hover { background: #f8fafc; }
+.data-table tbody tr:hover { background: var(--color-cream); }
 
 .empty-cell {
   text-align: center;
@@ -746,8 +774,8 @@ select:focus-visible {
   font-weight: 600;
 }
 
-.seat-a { color: #2563eb; font-weight: 600; }
-.seat-b { color: #d97706; font-weight: 600; }
+.seat-a { color: var(--color-navy-600); font-weight: 600; }
+.seat-b { color: var(--color-ink-muted); font-weight: 600; }
 .seat-empty { color: var(--text-muted); font-style: italic; }
 
 .seat-cell {
@@ -1008,7 +1036,7 @@ select:focus-visible {
     left: 0;
     right: 0;
     height: 62px;
-    background: #0d1117;
+    background: var(--color-navy-800);
     border-top: 1px solid rgba(255,255,255,.08);
     z-index: 1002;
     align-items: stretch;
@@ -1025,7 +1053,7 @@ select:focus-visible {
     gap: 3px;
     background: none;
     border: none;
-    color: rgba(255,255,255,.45);
+    color: var(--color-navy-200);
     font-size: 10px;
     font-weight: 600;
     cursor: pointer;
@@ -1035,7 +1063,7 @@ select:focus-visible {
   }
 
   .mob-nav-item.active {
-    color: #58a6ff;
+    color: #ffffff;
   }
 
   .mob-nav-item:active {
@@ -1077,7 +1105,7 @@ select:focus-visible {
 }
 
 .row-title {
-  background: #f1f5f9;
+  background: var(--color-navy-50);
   padding: 10px 16px;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -1183,7 +1211,7 @@ select:focus-visible {
 .skeleton-header {
   height: 28px;
   width: 60%;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 6px;
@@ -1193,7 +1221,7 @@ select:focus-visible {
 .skeleton-row {
   height: 16px;
   width: 100%;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 4px;
@@ -1213,7 +1241,7 @@ select:focus-visible {
 
 .skeleton-cell {
   height: 40px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 6px;
@@ -1251,7 +1279,7 @@ select:focus-visible {
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   margin-bottom: 16px;
@@ -1261,7 +1289,7 @@ select:focus-visible {
   width: 56px;
   height: 44px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   margin-bottom: 8px;
@@ -1271,7 +1299,7 @@ select:focus-visible {
   width: 110px;
   height: 14px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -1288,7 +1316,7 @@ select:focus-visible {
 .skeleton-table-cell {
   height: 16px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -1312,7 +1340,7 @@ select:focus-visible {
   width: 55%;
   height: 18px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   margin-bottom: 10px;
@@ -1322,7 +1350,7 @@ select:focus-visible {
   width: 50%;
   height: 13px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   margin-bottom: 6px;
@@ -1332,7 +1360,7 @@ select:focus-visible {
   width: 60%;
   height: 13px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   margin-top: 14px;
@@ -1356,7 +1384,7 @@ select:focus-visible {
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   flex-shrink: 0;
@@ -1370,7 +1398,7 @@ select:focus-visible {
   width: 60%;
   height: 16px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   margin-bottom: 6px;
@@ -1380,7 +1408,7 @@ select:focus-visible {
   width: 40%;
   height: 12px;
   border-radius: 4px;
-  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -1467,8 +1495,8 @@ select:focus-visible {
 }
 
 .att-year-header .year-badge {
-  background: rgba(88,166,255,.25);
-  color: #58a6ff;
+  background: var(--color-navy-100);
+  color: #ffffff;
   border-radius: 100px;
   padding: 2px 10px;
   font-size: 11px;
@@ -1489,7 +1517,7 @@ select:focus-visible {
 }
 
 .att-student-row:hover {
-  background: #f8fafc;
+  background: var(--color-navy-50);
 }
 
 .att-student-row.absent {
@@ -1778,7 +1806,7 @@ select:focus-visible {
 }
 .att-status-badge.finalized { background: var(--success-light); color: var(--success); }
 .att-status-badge.saved { background: var(--accent-light); color: var(--accent); }
-.att-status-badge.draft { background: #fef3c7; color: #d97706; }
+.att-status-badge.draft { background: #fef3c7; color: var(--color-warning); }
 .att-status-badge.new { background: var(--bg-main); color: var(--text-muted); }
 
 /* btn-add-course */
@@ -1786,8 +1814,8 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: transparent;
-  color: var(--accent);
+  background: var(--color-surface);
+  color: var(--color-navy-600);
   font-weight: 600;
   font-size: 13px;
   padding: 8px 16px;
@@ -2149,7 +2177,7 @@ select:focus-visible {
 
 .att-status-badge.finalized {
   background: #fef3c7;
-  color: #92400e;
+  color: var(--color-warning);
 }
 
 .att-status-badge.saved {
@@ -2158,7 +2186,7 @@ select:focus-visible {
 }
 
 .att-status-badge.draft {
-  background: #f1f5f9;
+  background: var(--color-navy-50);
   color: var(--text-secondary);
 }
 
@@ -2174,7 +2202,7 @@ select:focus-visible {
 }
 
 .skeleton-table-cell {
-  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, var(--color-line) 25%, #f3efe4 50%, var(--color-line) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
   border-radius: 4px;
@@ -2304,7 +2332,7 @@ select:focus-visible {
 
 .unseated-banner {
   background: #fef3c7;
-  border: 1px solid #f59e0b;
+  border: 1px solid var(--color-warning);
   border-radius: 12px;
   padding: 14px 16px;
   margin-bottom: 20px;
