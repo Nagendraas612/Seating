@@ -1,7 +1,6 @@
 // PostgreSQL connection (Neon) — department project database
 //
-// The seating module's tables live in Postgres on Neon. MongoDB still runs
-// the app until the models move over, one route at a time.
+// The seating module reads and writes the common department database.
 //
 // Needs DATABASE_URL in backend/.env — copy it from the Neon console
 // (Connect button, pooled string). Never commit .env.

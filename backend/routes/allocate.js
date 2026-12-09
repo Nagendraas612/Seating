@@ -1,31 +1,19 @@
-// Refactored module (pure move from server.js): POST /api/allocate
+// POST /api/allocate — generate a seating arrangement.
 
 const express = require("express");
 const { pool } = require("../config/postgres");
 const { deleteAllocation } = require("../utils/allocationLoader");
-const upload = require("../middleware/upload");
-const { isLoggedIn } = require("../middleware/auth");
 const { allocateSeats, buildSummary, buildAttendance } = require("../services/seating");
 const router = express.Router();
 
 // ============================================================
 // MAIN ALLOCATION ROUTE
 // POST /api/allocate
-// Students come from the Postgres student table only. The legacy per-course
-// file upload was removed in stage 4 (faculty decision 2026-11-22) — it can
-// return later as a designed feature, not a fallback.
+// Students and courses are read from the common department database.
+// This module does not insert student/course records.
 // ============================================================
 
-router.post(
-  "/api/allocate",
-  isLoggedIn,
-  (req, res, next) => {
-    upload.any()(req, res, (err) => {
-      if (err) return res.status(400).json({ error: err.message });
-      next();
-    });
-  },
-  async (req, res) => {
+router.post("/api/allocate", async (req, res) => {
     try {
       const { examName, date, session } = req.body;
 
@@ -35,8 +23,7 @@ router.post(
           .json({ error: "examName, date, and session are required." });
       }
 
-      // --- Parse course entries from form data ---
-      // --- Parse course entries ---
+      // --- Parse course entries from the JSON body ---
       let courses = [];
       if (Array.isArray(req.body.courses)) {
         courses = req.body.courses.map((c) => ({
@@ -52,17 +39,6 @@ router.post(
           semester: req.body.courses.semester || "",
           examName: req.body.courses.examName || "",
         }];
-      } else {
-        let i = 0;
-        while (req.body[`courses[${i}][semester]`]) {
-          courses.push({
-            courseName: req.body[`courses[${i}][courseName]`] || "",
-            courseCode: req.body[`courses[${i}][courseCode]`] || "",
-            semester: req.body[`courses[${i}][semester]`] || "",
-            examName: req.body[`courses[${i}][examName]`] || "",
-          });
-          i++;
-        }
       }
 
       console.log("📋 Parsed courses:", courses);
@@ -111,7 +87,7 @@ router.post(
           console.log(`📚 Loaded ${courseStudents[groupKey].length} students for Sem ${semester} from DB`);
         } else {
           return res.status(400).json({
-            error: `No student data found for Semester ${semester}. Please ask admin to upload student data first.`,
+            error: `No student data found for Semester ${semester} in the common database.`,
           });
         }
       }
@@ -124,13 +100,13 @@ router.post(
 
       // --- Fetch enabled rooms from DB, sorted ---
       // The seating service expects { roomNo, benches }, so the rows are
-      // mapped to that shape — same as the old Mongo documents.
+      // mapped to that shape — same shape the seating service expects.
       const { rows } = await pool.query(
         "SELECT room_number, number_of_benches FROM room WHERE is_enabled = true ORDER BY room_number"
       );
       const rooms = rows.map((r) => ({ roomNo: r.room_number, benches: r.number_of_benches }));
       if (rooms.length === 0) {
-        return res.status(400).json({ error: "No enabled rooms found. Please ask admin to add rooms first." });
+        return res.status(400).json({ error: "No enabled rooms found. Add or enable a room in Room Management first." });
       }
 
       // --- Run seating algorithm ---

@@ -1,6 +1,6 @@
 // ============================================================
 // AIML Seat Allotment System — script.js
-// Frontend Logic: Auth, Navigation, Rooms, Allocation, History
+// Frontend Logic: Navigation, Rooms, Allocation, History, Attendance, Reports
 // ============================================================
 
 // --- Backend base URL ---
@@ -78,8 +78,6 @@ const ICONS = {
   clock:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
   book:      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
   building:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
-  database:  `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
-  upload:    `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>`,
   file:      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
   trash:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
   pen:       `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
@@ -88,7 +86,6 @@ const ICONS = {
   check:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>`,
   save:      `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
   refresh:   `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>`,
-  users:     `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:-2px;flex-shrink:0;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
 };
 
 // ============================================================
@@ -173,483 +170,14 @@ function showSkeleton(containerId, type) {
 }
 
 // ============================================================
-// ON PAGE LOAD — Check login status
+// ON PAGE LOAD — open the raw module directly
 // ============================================================
+// Login and roles belong to the common department app shell. This module
+// is shown only to the authorized staff member / examination coordinator.
 
-window.addEventListener("DOMContentLoaded", async () => {
-  // Show error banner if redirected back due to unauthorized domain
-  const urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get("error") === "unauthorized_domain") {
-    const note = document.querySelector(".login-note");
-    if (note) {
-      note.textContent = "⛔ Access denied. Only @vvce.ac.in accounts are allowed.";
-      note.style.color = "#f87171";
-      note.style.fontWeight = "600";
-    }
-    window.history.replaceState({}, "", "/");
-  }
-
-  try {
-    // Check faculty (Google) login
-    const [facultyRes, adminRes] = await Promise.all([
-      fetch(`${API}/auth/status`, { credentials: "include" }),
-      fetch(`${API}/auth/admin/status`, { credentials: "include" }),
-    ]);
-    const facultyData = await facultyRes.json();
-    const adminData = await adminRes.json();
-
-    if (adminData.loggedIn) {
-      showAdminApp(adminData.username);
-    } else if (facultyData.loggedIn) {
-      showFacultyApp(facultyData.user);
-    } else {
-      document.getElementById("login-section").classList.remove("hidden");
-      document.getElementById("app").classList.add("hidden");
-      document.getElementById("admin-app").classList.add("hidden");
-    }
-  } catch (err) {
-    console.error("Auth check failed:", err);
-  }
-});
-
-function showFacultyApp(user) {
-  document.getElementById("login-section").classList.add("hidden");
-  document.getElementById("admin-app").classList.add("hidden");
-  document.getElementById("app").classList.remove("hidden");
-  document.getElementById("user-name").textContent = user.name;
-  document.getElementById("user-email").textContent = user.email;
-  if (user.photo) document.getElementById("user-photo").src = user.photo;
+window.addEventListener("DOMContentLoaded", () => {
   loadDashboard();
-}
-
-function showAdminApp(username) {
-  document.getElementById("login-section").classList.add("hidden");
-  document.getElementById("app").classList.add("hidden");
-  document.getElementById("admin-app").classList.remove("hidden");
-  document.getElementById("admin-username-display").textContent = username;
-  // Attach admin nav events
-  document.querySelectorAll("[data-admin-page]").forEach((btn) => {
-    btn.addEventListener("click", () => showAdminPage(btn.dataset.adminPage));
-  });
-  showAdminPage("admin-students");
-}
-
-// ============================================================
-// ADMIN LOGIN / LOGOUT
-// ============================================================
-
-function toggleAdminLogin() {
-  const faculty = document.getElementById("faculty-login-panel");
-  const admin = document.getElementById("admin-login-panel");
-  faculty.classList.toggle("hidden");
-  admin.classList.toggle("hidden");
-}
-
-async function adminLogin() {
-  const username = document.getElementById("admin-username").value.trim();
-  const password = document.getElementById("admin-password").value;
-  const errEl = document.getElementById("admin-login-error");
-  errEl.style.display = "none";
-
-  if (!username || !password) {
-    errEl.textContent = "Please enter username and password.";
-    errEl.style.display = "block";
-    return;
-  }
-
-  try {
-    const res = await fetch(`${API}/auth/admin/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      errEl.textContent = data.error || "Login failed.";
-      errEl.style.display = "block";
-      return;
-    }
-    showAdminApp(data.username);
-  } catch (err) {
-    errEl.textContent = "Network error. Please try again.";
-    errEl.style.display = "block";
-  }
-}
-
-async function adminLogout() {
-  await fetch(`${API}/auth/admin/logout`, { method: "POST", credentials: "include" });
-  document.getElementById("admin-app").classList.add("hidden");
-  document.getElementById("login-section").classList.remove("hidden");
-  document.getElementById("admin-username").value = "";
-  document.getElementById("admin-password").value = "";
-  // Show faculty panel by default
-  document.getElementById("faculty-login-panel").classList.remove("hidden");
-  document.getElementById("admin-login-panel").classList.add("hidden");
-}
-
-// ============================================================
-// ADMIN NAVIGATION
-// ============================================================
-
-function showAdminPage(pageName) {
-  document.querySelectorAll("#admin-app .page-content").forEach((p) => p.classList.remove("active"));
-  document.querySelectorAll("[data-admin-page]").forEach((b) => b.classList.remove("active"));
-  const pageEl = document.getElementById(`page-${pageName}`);
-  if (pageEl) pageEl.classList.add("active");
-  const navBtn = document.querySelector(`[data-admin-page="${pageName}"]`);
-  if (navBtn) navBtn.classList.add("active");
-
-  // Close mobile menu if open
-  const sidebar = document.getElementById("admin-sidebar");
-  if (sidebar && sidebar.classList.contains("open")) toggleAdminMobileMenu();
-
-  if (pageName === "admin-students") loadAdminStudents();
-  if (pageName === "admin-courses") loadAdminCourses();
-  if (pageName === "admin-rooms") loadRooms();
-  if (pageName === "admin-accounts") loadAdminAccounts();
-}
-
-function toggleAdminMobileMenu() {
-  const sidebar = document.getElementById("admin-sidebar");
-  const overlay = document.getElementById("admin-mobile-overlay");
-  if (sidebar) sidebar.classList.toggle("open");
-  if (overlay) overlay.classList.toggle("hidden");
-}
-
-// ============================================================
-// ADMIN — STUDENT DATA
-// ============================================================
-
-document.addEventListener("change", (e) => {
-  if (e.target.id === "student-upload-file") {
-    const nameEl = document.getElementById("student-upload-file-name");
-    if (e.target.files.length > 0) {
-      // The icon is markup, so it goes in as HTML; the file name goes in
-      // as text, so a strange file name can never break the page.
-      nameEl.innerHTML = `${ICONS.file} `;
-      nameEl.appendChild(document.createTextNode(e.target.files[0].name));
-    }
-  }
 });
-
-async function uploadStudentData() {
-  const semester = document.getElementById("student-upload-semester").value;
-  const fileInput = document.getElementById("student-upload-file");
-  const msgEl = document.getElementById("student-upload-msg");
-
-  if (!semester) { msgEl.textContent = "⚠ Please select a semester."; msgEl.style.color = "var(--warning)"; return; }
-  if (!fileInput.files.length) { msgEl.textContent = "⚠ Please select a file."; msgEl.style.color = "var(--warning)"; return; }
-
-  const formData = new FormData();
-  formData.append("semester", semester);
-  formData.append("studentFile", fileInput.files[0]);
-
-  msgEl.textContent = "Uploading...";
-  msgEl.style.color = "var(--text-secondary)";
-
-  try {
-    const res = await fetch(`${API}/api/admin/students/upload`, {
-      method: "POST",
-      credentials: "include",
-      body: formData,
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
-    msgEl.textContent = `✅ Uploaded ${data.count} students for Semester ${semester}.` + (data.skipped ? ` (${data.skipped} rows skipped — see the server log.)` : "") + (data.moved ? ` ${data.moved} moved here from another semester.` : "");
-    msgEl.style.color = "var(--success)";
-    fileInput.value = "";
-    document.getElementById("student-upload-file-name").textContent = "";
-    loadAdminStudents();
-  } catch (err) {
-    msgEl.textContent = `❌ ${err.message}`;
-    msgEl.style.color = "var(--danger)";
-  }
-}
-
-const selectedSemesters = new Set();
-let adminStudents = [];
-
-async function loadAdminStudents() {
-  const tbody = document.getElementById("student-data-tbody");
-  tbody.innerHTML = '<tr><td colspan="5" class="empty-cell">Loading...</td></tr>';
-  try {
-    const res = await fetch(`${API}/api/admin/students`, { credentials: "include" });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Could not load student data.");
-    adminStudents = Array.isArray(data) ? data : [];
-    // Drop selections for semesters that no longer exist.
-    const sems = new Set(adminStudents.map((d) => d.semester));
-    for (const s of [...selectedSemesters]) {
-      if (!sems.has(s)) selectedSemesters.delete(s);
-    }
-    renderAdminStudents();
-  } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="empty-cell">Error: ${err.message}</td></tr>`;
-  }
-}
-
-function renderAdminStudents() {
-  const tbody = document.getElementById("student-data-tbody");
-  if (adminStudents.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="5" class="empty-cell">No student data uploaded yet.</td></tr>';
-  } else {
-    const order = ["I","II","III","IV","V","VI","VII","VIII"];
-    tbody.innerHTML = [...adminStudents]
-      .sort((a, b) => order.indexOf(a.semester) - order.indexOf(b.semester))
-      .map((d) => `
-        <tr>
-          <td><input type="checkbox" class="student-checkbox" ${selectedSemesters.has(d.semester) ? "checked" : ""} onchange="toggleStudentSelection('${d.semester}', this.checked)" /></td>
-          <td><strong>Semester ${d.semester}</strong></td>
-          <td>${d.count} students</td>
-          <td>${d.uploadedAt ? new Date(d.uploadedAt).toLocaleDateString("en-GB") : "—"}</td>
-          <td>
-            <button class="btn-danger" onclick="deleteStudentData('${d.semester}')">Delete</button>
-          </td>
-        </tr>`).join("");
-  }
-  updateStudentSelectionUI();
-}
-
-function toggleStudentSelection(semester, checked) {
-  if (checked) selectedSemesters.add(semester);
-  else selectedSemesters.delete(semester);
-  updateStudentSelectionUI();
-}
-
-function toggleSelectAllStudents(checked) {
-  adminStudents.forEach((d) => {
-    if (checked) selectedSemesters.add(d.semester);
-    else selectedSemesters.delete(d.semester);
-  });
-  renderAdminStudents();
-}
-
-function updateStudentSelectionUI() {
-  const count = selectedSemesters.size;
-  const btn = document.getElementById("delete-selected-students");
-  btn.style.display = count > 0 ? "" : "none";
-  btn.textContent = `Delete selected (${count})`;
-  const headerCb = document.getElementById("select-all-students");
-  headerCb.checked = adminStudents.length > 0 && adminStudents.every((d) => selectedSemesters.has(d.semester));
-}
-
-async function deleteSelectedStudents() {
-  const sems = [...selectedSemesters];
-  if (sems.length === 0) return;
-  if (!await showConfirm(`Delete all student data for ${sems.length} semester${sems.length === 1 ? "" : "s"}?`, { title: "Delete Student Data", confirmLabel: "Delete", danger: true })) return;
-  for (const sem of sems) {
-    await fetch(`${API}/api/admin/students/${encodeURIComponent(sem)}`, { method: "DELETE", credentials: "include" });
-  }
-  selectedSemesters.clear();
-  loadAdminStudents();
-}
-
-async function deleteStudentData(semester) {
-  if (!await showConfirm(`Delete all student data for Semester ${semester}?`, { title: "Delete Student Data", confirmLabel: "Delete", danger: true })) return;
-  try {
-    await fetch(`${API}/api/admin/students/${semester}`, { method: "DELETE", credentials: "include" });
-    loadAdminStudents();
-  } catch (err) {
-    await showAlert("Error: " + err.message, { type: "error", title: "Error" });
-  }
-}
-
-// ============================================================
-// ADMIN — COURSE DATA
-// ============================================================
-
-async function addCourseData() {
-  const semester = document.getElementById("course-add-semester").value;
-  const courseName = document.getElementById("course-add-name").value.trim();
-  const courseCode = document.getElementById("course-add-code").value.trim();
-  const msgEl = document.getElementById("course-add-msg");
-
-  if (!semester || !courseName || !courseCode) {
-    msgEl.textContent = "⚠ All fields are required.";
-    msgEl.style.color = "var(--warning)";
-    return;
-  }
-
-  try {
-    const res = await fetch(`${API}/api/admin/courses`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ semester, courseName, courseCode }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
-    msgEl.textContent = `✅ Course added for Semester ${semester}.`;
-    msgEl.style.color = "var(--success)";
-    document.getElementById("course-add-name").value = "";
-    document.getElementById("course-add-code").value = "";
-    loadAdminCourses();
-  } catch (err) {
-    msgEl.textContent = `❌ ${err.message}`;
-    msgEl.style.color = "var(--danger)";
-  }
-}
-
-// All courses loaded from the server, plus the multi-delete selection.
-// The semester filter only hides rows — it never re-fetches.
-let adminCourses = [];
-const selectedCourses = new Set();
-
-async function loadAdminCourses() {
-  const tbody = document.getElementById("course-data-tbody");
-  tbody.innerHTML = '<tr><td colspan="5" class="empty-cell">Loading...</td></tr>';
-  try {
-    const res = await fetch(`${API}/api/admin/courses`, { credentials: "include" });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || "Could not load courses.");
-    adminCourses = Array.isArray(data) ? data : [];
-    // Drop selections for courses that no longer exist.
-    const ids = new Set(adminCourses.map((c) => c.course_id));
-    for (const id of [...selectedCourses]) {
-      if (!ids.has(id)) selectedCourses.delete(id);
-    }
-    renderAdminCourses();
-  } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="5" class="empty-cell">Error: ${err.message}</td></tr>`;
-  }
-}
-
-function filteredAdminCourses() {
-  const sem = document.getElementById("course-filter-semester").value;
-  if (!sem) return adminCourses;
-  return adminCourses.filter((c) => c.semester === sem);
-}
-
-function renderAdminCourses() {
-  const tbody = document.getElementById("course-data-tbody");
-  const courses = filteredAdminCourses();
-  if (courses.length === 0) {
-    const msg = adminCourses.length === 0
-      ? "No courses added yet."
-      : "No courses for this semester.";
-    tbody.innerHTML = `<tr><td colspan="5" class="empty-cell">${msg}</td></tr>`;
-  } else {
-    tbody.innerHTML = courses.map((c) => `
-      <tr>
-        <td><input type="checkbox" class="course-checkbox" ${selectedCourses.has(c.course_id) ? "checked" : ""} onchange="toggleCourseSelection('${c.course_id}', this.checked)" /></td>
-        <td>Semester ${c.semester}</td>
-        <td>${c.courseName}</td>
-        <td><span class="usn-code">${c.courseCode}</span></td>
-        <td><button class="btn-danger" onclick="deleteCourseData('${c.course_id}')">Delete</button></td>
-      </tr>`).join("");
-  }
-  updateCourseSelectionUI();
-}
-
-function toggleCourseSelection(courseId, checked) {
-  if (checked) selectedCourses.add(courseId);
-  else selectedCourses.delete(courseId);
-  updateCourseSelectionUI();
-}
-
-function toggleSelectAllCourses(checked) {
-  filteredAdminCourses().forEach((c) => {
-    if (checked) selectedCourses.add(c.course_id);
-    else selectedCourses.delete(c.course_id);
-  });
-  renderAdminCourses();
-}
-
-function updateCourseSelectionUI() {
-  const count = selectedCourses.size;
-  const btn = document.getElementById("delete-selected-courses");
-  btn.style.display = count > 0 ? "" : "none";
-  btn.textContent = `Delete selected (${count})`;
-  const headerCb = document.getElementById("select-all-courses");
-  const visible = filteredAdminCourses();
-  headerCb.checked = visible.length > 0 && visible.every((c) => selectedCourses.has(c.course_id));
-}
-
-async function deleteSelectedCourses() {
-  const ids = [...selectedCourses];
-  if (ids.length === 0) return;
-  if (!await showConfirm(`Delete ${ids.length} course${ids.length === 1 ? "" : "s"}?`, { title: "Delete Courses", confirmLabel: "Delete", danger: true })) return;
-  for (const id of ids) {
-    await fetch(`${API}/api/admin/courses/${encodeURIComponent(id)}`, { method: "DELETE", credentials: "include" });
-  }
-  selectedCourses.clear();
-  loadAdminCourses();
-}
-
-async function deleteCourseData(id) {
-  if (!await showConfirm("Delete this course?", { title: "Delete Course", confirmLabel: "Delete", danger: true })) return;
-  try {
-    await fetch(`${API}/api/admin/courses/${id}`, { method: "DELETE", credentials: "include" });
-    loadAdminCourses();
-  } catch (err) {
-    await showAlert("Error: " + err.message, { type: "error", title: "Error" });
-  }
-}
-
-// ============================================================
-// ADMIN — ACCOUNTS
-// ============================================================
-
-async function loadAdminAccounts() {
-  const tbody = document.getElementById("admin-accounts-tbody");
-  tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">Loading...</td></tr>';
-  try {
-    const res = await fetch(`${API}/auth/admin/list`, { credentials: "include" });
-    const data = await res.json();
-    if (!data || data.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="3" class="empty-cell">No admin accounts.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = data.map((a) => `
-      <tr>
-        <td><strong>${a.username}</strong></td>
-        <td>${a.createdAt ? new Date(a.createdAt).toLocaleDateString() : "—"}</td>
-        <td><button class="btn-danger" onclick="deleteAdminAccount('${a._id}')">Delete</button></td>
-      </tr>`).join("");
-  } catch (err) {
-    tbody.innerHTML = `<tr><td colspan="3" class="empty-cell">Error: ${err.message}</td></tr>`;
-  }
-}
-
-async function createAdminAccount() {
-  const username = document.getElementById("new-admin-username").value.trim();
-  const password = document.getElementById("new-admin-password").value;
-  const msgEl = document.getElementById("admin-create-msg");
-
-  if (!username || !password) { msgEl.textContent = "⚠ Username and password required."; msgEl.style.color = "var(--warning)"; return; }
-
-  try {
-    const res = await fetch(`${API}/auth/admin/register`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ username, password }),
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
-    msgEl.textContent = "✅ Admin account created.";
-    msgEl.style.color = "var(--success)";
-    document.getElementById("new-admin-username").value = "";
-    document.getElementById("new-admin-password").value = "";
-    loadAdminAccounts();
-  } catch (err) {
-    msgEl.textContent = `❌ ${err.message}`;
-    msgEl.style.color = "var(--danger)";
-  }
-}
-
-async function deleteAdminAccount(id) {
-  if (!await showConfirm("Delete this admin account?", { title: "Delete Admin", confirmLabel: "Delete", danger: true })) return;
-  try {
-    const res = await fetch(`${API}/auth/admin/${id}`, { method: "DELETE", credentials: "include" });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
-    loadAdminAccounts();
-  } catch (err) {
-    await showAlert("Error: " + err.message, { type: "error", title: "Error" });
-  }
-}
 
 // ============================================================
 // NAVIGATION — Switch between pages
@@ -721,8 +249,8 @@ async function loadDashboard() {
   try {
     // Fetch rooms and history in parallel
     const [roomsRes, historyRes] = await Promise.all([
-      fetch(`${API}/api/rooms`, { credentials: "include" }),
-      fetch(`${API}/api/history`, { credentials: "include" }),
+      fetch(`${API}/api/rooms`),
+      fetch(`${API}/api/history`),
     ]);
 
     const rooms = await roomsRes.json();
@@ -789,7 +317,7 @@ async function loadRooms() {
     </td></tr>`;
 
   try {
-    const res = await fetch(`${API}/api/rooms`, { credentials: "include" });
+    const res = await fetch(`${API}/api/rooms`);
     const rooms = await res.json();
     if (!res.ok) throw new Error(rooms.error || "Could not load rooms.");
 
@@ -841,8 +369,7 @@ async function addRoom() {
     const res = await fetch(`${API}/api/rooms`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ roomNo, benches: Number(benches), enabled: true }),
+            body: JSON.stringify({ roomNo, benches: Number(benches), enabled: true }),
     });
 
     const data = await res.json();
@@ -884,8 +411,7 @@ async function saveRoom() {
     const res = await fetch(`${API}/api/rooms/${encodeURIComponent(id)}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({ roomNo, benches: Number(benches), enabled }),
+            body: JSON.stringify({ roomNo, benches: Number(benches), enabled }),
     });
 
     const data = await res.json();
@@ -904,8 +430,7 @@ async function toggleRoom(id, currentEnabled, roomNo, benches) {
     await fetch(`${API}/api/rooms/${encodeURIComponent(id)}`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({
+            body: JSON.stringify({
         roomNo,
         benches: Number(benches),
         enabled: !currentEnabled,
@@ -923,8 +448,7 @@ async function deleteRoom(id) {
   try {
     await fetch(`${API}/api/rooms/${encodeURIComponent(id)}`, {
       method: "DELETE",
-      credentials: "include",
-    });
+          });
     loadRooms();
   } catch (err) {
     await showAlert("Error deleting room: " + err.message, { type: "error", title: "Error" });
@@ -934,9 +458,7 @@ async function deleteRoom(id) {
 // ============================================================
 // COURSE ENTRIES
 // ============================================================
-// Course entries take students from the database only. The per-entry
-// file upload (open elective) was removed in stage 4 — it can return
-// later as a designed feature, not a fallback.
+// Course entries read students and courses from the common database.
 
 let courseEntryCount = 1;
 
@@ -955,7 +477,7 @@ async function loadCoursesForEntry(semesterSelect) {
   }
 
   try {
-    const res = await fetch(`${API}/api/courses/${semester}`, { credentials: "include" });
+    const res = await fetch(`${API}/api/courses/${semester}`);
     const courses = await res.json();
 
     if (!courses || courses.length === 0) {
@@ -1068,29 +590,26 @@ async function submitAllocation(event) {
   document.getElementById("output-section").classList.add("hidden");
 
   try {
-    const formData = new FormData();
-    formData.append("examName", examName);
-    formData.append("date", date);
-    formData.append("session", session);
-
-    if (editingAllocationId) formData.append("replaceId", editingAllocationId);
-
-    courseEntries.forEach((entry, idx) => {
-      // Per-course exam name: entry 1 uses the top-level Exam Name, added entries use their own field
+    const courses = Array.from(courseEntries).map((entry) => {
       const examNameInput = entry.querySelector(".course-exam-name");
-      const courseExamName = examNameInput ? examNameInput.value.trim() : examName;
-      formData.append(`courses[${idx}][examName]`, courseExamName);
-
-      formData.append(`courses[${idx}][courseName]`, entry.querySelector(".course-name").value.trim());
-      formData.append(`courses[${idx}][courseCode]`, entry.querySelector(".course-code").value.trim());
-      formData.append(`courses[${idx}][semester]`, entry.querySelector(".course-semester").value);
-      // Students come from the database — no file is sent.
+      return {
+        examName: examNameInput ? examNameInput.value.trim() : examName,
+        courseName: entry.querySelector(".course-name").value.trim(),
+        courseCode: entry.querySelector(".course-code").value.trim(),
+        semester: entry.querySelector(".course-semester").value,
+      };
     });
 
     const res = await fetch(`${API}/api/allocate`, {
       method: "POST",
-      credentials: "include",
-      body: formData,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        examName,
+        date,
+        session,
+        courses,
+        ...(editingAllocationId ? { replaceId: editingAllocationId } : {}),
+      }),
     });
 
     const data = await res.json();
@@ -1504,7 +1023,7 @@ async function openPdfPreview(url, title) {
   // and the three absent-report variants).
   let res;
   try {
-    res = await fetch(url, { credentials: "include" });
+    res = await fetch(url);
   } catch (err) {
     await showAlert("Couldn't reach the server. Check your connection and try again.", { type: "error", title: "Couldn't open PDF" });
     return;
@@ -1598,7 +1117,7 @@ async function loadHistory() {
   showSkeleton("history-list", "cards");
 
   try {
-    const res = await fetch(`${API}/api/history`, { credentials: "include" });
+    const res = await fetch(`${API}/api/history`);
     const history = await res.json();
 
     if (!history || history.length === 0) {
@@ -1649,8 +1168,7 @@ async function deleteAllocation(id) {
   try {
     const res = await fetch(`${API}/api/history/${id}`, {
       method: "DELETE",
-      credentials: "include",
-    });
+          });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
     loadHistory();
@@ -1663,8 +1181,7 @@ async function deleteAllocation(id) {
 async function viewHistoryAlloc(id) {
   try {
     const res = await fetch(`${API}/api/history/${id}`, {
-      credentials: "include",
-    });
+          });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
 
@@ -1689,383 +1206,6 @@ async function viewHistoryAlloc(id) {
 }
 
 // ============================================================
-// ATTENDANCE FEATURE
-// ============================================================
-
-// State for attendance marking
-let currentAttendanceExam = null;   // { exam_id, examName, date, session, attendanceByRoom, courses }
-let currentAttendanceRoom = null;   // { roomNo, students: [...] }
-let attendanceState = {};           // { usn: true/false } — true = present, false = absent
-
-// ---- Sidebar dropdown toggle ----
-function toggleAttendanceDropdown() {
-  const dropdown = document.getElementById("attendance-dropdown");
-  const arrow = document.getElementById("attendance-arrow");
-  const isHidden = dropdown.classList.contains("hidden");
-
-  if (isHidden) {
-    dropdown.classList.remove("hidden");
-    arrow.classList.add("open");
-    loadAttendanceExamList();
-  } else {
-    dropdown.classList.add("hidden");
-    arrow.classList.remove("open");
-  }
-}
-
-// Load exam list into the sidebar dropdown
-async function loadAttendanceExamList() {
-  const listEl = document.getElementById("attendance-exam-list");
-  listEl.innerHTML = '<div class="nav-sub-loading">Loading...</div>';
-
-  try {
-    const res = await fetch(`${API}/api/history`, { credentials: "include" });
-    const history = await res.json();
-
-    if (!history || history.length === 0) {
-      listEl.innerHTML = '<div class="nav-sub-loading">No exams found.</div>';
-      return;
-    }
-
-    listEl.innerHTML = history
-      .map(
-        (h) => `
-        <button class="nav-sub-item" onclick="openAttendanceForExam('${h.exam_id}')">
-          ${h.examName}<br/>
-          <span style="font-size:11px;opacity:.6;">${h.date} · ${h.session}</span>
-        </button>`
-      )
-      .join("");
-  } catch (err) {
-    listEl.innerHTML = '<div class="nav-sub-loading">Error loading.</div>';
-    console.error("Attendance exam list error:", err);
-  }
-}
-
-// Open the rooms list for a specific exam
-async function openAttendanceForExam(examId) {
-  // Highlight active item
-  document.querySelectorAll(".nav-sub-item").forEach((b) => b.classList.remove("active"));
-  const btn = document.querySelector(`.nav-sub-item[onclick="openAttendanceForExam('${examId}')"]`);
-  if (btn) btn.classList.add("active");
-
-  try {
-    const res = await fetch(`${API}/api/history/${examId}`, { credentials: "include" });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error);
-
-    currentAttendanceExam = data;
-
-    // Show the rooms page
-    showAttendancePage("attendance-rooms");
-
-    // Fill header
-    document.getElementById("att-exam-title").textContent =
-      `Attendance — ${data.examName}`;
-    document.getElementById("att-exam-meta").textContent =
-      `${data.date} · ${data.session}`;
-
-    // Render room cards
-    renderAttendanceRooms(data);
-  } catch (err) {
-    await showAlert("Could not load exam: " + err.message, { type: "error", title: "Error" });
-  }
-}
-
-// Render room cards 
-function renderAttendanceRooms(data) {
-  const grid = document.getElementById("att-rooms-grid");
-
-  if (!data.attendanceByRoom || data.attendanceByRoom.length === 0) {
-    grid.innerHTML = '<p class="empty-state">No rooms found for this exam.</p>';
-    return;
-  }
-
-  grid.innerHTML = data.attendanceByRoom
-    .map((room) => {
-      // Collect unique semesters in this room
-      const sems = [...new Set(room.students.map((s) => s.semester))].sort();
-      return `
-        <div class="att-room-card" onclick="openAttendanceMarking('${room.roomNo}')">
-          <div class="room-no">${ICONS.building} ${room.roomNo}</div>
-          <div class="room-sems">Sem: ${sems.join(", ")}</div>
-          <div class="room-count">${room.students.length} students</div>
-        </div>`;
-    })
-    .join("");
-}
-
-// Open the marking page for a specific room
-function openAttendanceMarking(roomNo) {
-  if (!currentAttendanceExam) return;
-
-  const roomData = currentAttendanceExam.attendanceByRoom.find(
-    (r) => r.roomNo === roomNo
-  );
-  if (!roomData) return;
-
-  currentAttendanceRoom = roomData;
-
-  // Initialize all students as present (checked)
-  attendanceState = {};
-  for (const s of roomData.students) {
-    attendanceState[s.usn] = true; // true = present
-  }
-
-  showAttendancePage("attendance-mark");
-
-  // Fill header
-  document.getElementById("mark-room-title").textContent =
-    `Mark Attendance — Room ${roomNo}`;
-  document.getElementById("mark-room-meta").textContent =
-    `${currentAttendanceExam.examName} · ${currentAttendanceExam.date} · ${currentAttendanceExam.session}`;
-
-  // Course info cards
-  renderMarkCourseInfo();
-
-  // Student list
-  renderMarkStudentList();
-}
-
-// Render course/batch info cards at top of marking page
-function renderMarkCourseInfo() {
-  const container = document.getElementById("mark-course-info");
-  const courses = currentAttendanceExam.courses || [];
-
-  if (courses.length === 0) {
-    container.innerHTML = "";
-    return;
-  }
-
-  container.innerHTML = courses
-    .map(
-      (c) => `
-      <div class="course-info-card">
-        <div class="ci-label">Course</div>
-        <div class="ci-value">${c.courseName || "—"}</div>
-        <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${c.courseCode || ""} · Sem ${c.semester || "—"}</div>
-      </div>`
-    )
-    .join("");
-}
-
-/**
- * Determine the academic year from semester:
- * Sem I, II → 1st Year
- * Sem III, IV → 2nd Year
- * Sem V, VI → 3rd Year
- * Sem VII, VIII → 4th Year
- */
-function semToYear(sem) {
-  const semOrder = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7, VIII: 8 };
-  const n = semOrder[sem] || 99;
-  if (n <= 2) return { year: 1, label: "1st Year" };
-  if (n <= 4) return { year: 2, label: "2nd Year" };
-  if (n <= 6) return { year: 3, label: "3rd Year" };
-  return { year: 4, label: "4th Year" };
-}
-
-// Render the student list grouped by year, sorted by USN within each group
-function renderMarkStudentList() {
-  const container = document.getElementById("mark-student-list");
-  const students = currentAttendanceRoom.students;
-
-  if (!students || students.length === 0) {
-    container.innerHTML = '<p class="empty-state">No students in this room.</p>';
-    return;
-  }
-
-  // Group by year
-  const yearGroups = {};
-  for (const s of students) {
-    const { year, label } = semToYear(s.semester);
-    if (!yearGroups[year]) yearGroups[year] = { label, students: [] };
-    yearGroups[year].students.push(s);
-  }
-
-  // Sort each group by USN
-  for (const y of Object.keys(yearGroups)) {
-    yearGroups[y].students.sort((a, b) => a.usn.localeCompare(b.usn));
-  }
-
-  // Build summary bar
-  const total = students.length;
-  const absentCount = Object.values(attendanceState).filter((v) => !v).length;
-  const presentCount = total - absentCount;
-
-  let html = `
-    <div class="att-summary-bar" id="att-summary-bar">
-      <div class="sum-item"><div class="sum-dot present"></div><strong>${presentCount}</strong> Present</div>
-      <div class="sum-item"><div class="sum-dot absent"></div><strong>${absentCount}</strong> Absent</div>
-      <div class="sum-item" style="color:var(--text-muted);">Total: ${total}</div>
-    </div>`;
-
-  // Render each year group
-  let globalIdx = 1;
-  for (const year of Object.keys(yearGroups).sort()) {
-    const group = yearGroups[year];
-    html += `
-      <div class="att-year-section">
-        <div class="att-year-header">
-          ${group.label}
-          <span class="year-badge">${group.students.length} students</span>
-        </div>
-        <div style="border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius-sm) var(--radius-sm);">`;
-
-    for (const s of group.students) {
-      const isPresent = attendanceState[s.usn] !== false;
-      html += `
-        <div class="att-student-row${isPresent ? "" : " absent"}" id="row-${s.usn.replace(/[^a-zA-Z0-9]/g, "_")}">
-          <span class="att-sno">${globalIdx++}</span>
-          <input type="checkbox" class="att-checkbox"
-            ${isPresent ? "checked" : ""}
-            onchange="toggleAttendance('${s.usn}', this.checked)"
-            title="${isPresent ? "Present" : "Absent"}"
-          />
-          <span class="att-usn">${s.usn}</span>
-          <span class="att-name">${s.name}</span>
-          <span class="att-sem-badge">Sem ${s.semester}</span>
-          <span class="att-status-label ${isPresent ? "present" : "absent"}" id="status-${s.usn.replace(/[^a-zA-Z0-9]/g, "_")}">
-            ${isPresent ? "Present" : "Absent"}
-          </span>
-        </div>`;
-    }
-
-    html += `</div></div>`;
-  }
-
-  container.innerHTML = html;
-}
-
-// Toggle a student's attendance
-function toggleAttendance(usn, isPresent) {
-  attendanceState[usn] = isPresent;
-
-  // Update row styling
-  const safeId = usn.replace(/[^a-zA-Z0-9]/g, "_");
-  const row = document.getElementById(`row-${safeId}`);
-  const statusEl = document.getElementById(`status-${safeId}`);
-
-  if (row) {
-    row.classList.toggle("absent", !isPresent);
-  }
-  if (statusEl) {
-    statusEl.textContent = isPresent ? "Present" : "Absent";
-    statusEl.className = `att-status-label ${isPresent ? "present" : "absent"}`;
-  }
-
-  // Update summary bar
-  updateSummaryBar();
-}
-
-function updateSummaryBar() {
-  const total = currentAttendanceRoom.students.length;
-  const absentCount = Object.values(attendanceState).filter((v) => !v).length;
-  const presentCount = total - absentCount;
-
-  const bar = document.getElementById("att-summary-bar");
-  if (bar) {
-    bar.innerHTML = `
-      <div class="sum-item"><div class="sum-dot present"></div><strong>${presentCount}</strong> Present</div>
-      <div class="sum-item"><div class="sum-dot absent"></div><strong>${absentCount}</strong> Absent</div>
-      <div class="sum-item" style="color:var(--text-muted);">Total: ${total}</div>`;
-  }
-}
-
-function markAllPresent() {
-  for (const usn of Object.keys(attendanceState)) {
-    attendanceState[usn] = true;
-  }
-  renderMarkStudentList();
-}
-
-function markAllAbsent() {
-  for (const usn of Object.keys(attendanceState)) {
-    attendanceState[usn] = false;
-  }
-  renderMarkStudentList();
-}
-
-// Go back to the rooms list
-function goBackToRooms() {
-  showAttendancePage("attendance-rooms");
-}
-
-// Show an attendance sub-page (hides all other pages)
-function showAttendancePage(pageName) {
-  document.querySelectorAll(".page-content").forEach((p) =>
-    p.classList.remove("active")
-  );
-  document.querySelectorAll(".nav-item").forEach((b) =>
-    b.classList.remove("active")
-  );
-
-  const pageEl = document.getElementById(`page-${pageName}`);
-  if (pageEl) pageEl.classList.add("active");
-
-  // Keep attendance nav button highlighted
-  document.getElementById("attendance-nav-btn").classList.add("active");
-}
-
-// ---- Download Absent Students PDF ----
-async function downloadAbsentPdf() {
-  if (!currentAttendanceRoom || !currentAttendanceExam) return;
-
-  // Collect absent students
-  const absentStudents = currentAttendanceRoom.students.filter(
-    (s) => attendanceState[s.usn] === false
-  );
-
-  if (absentStudents.length === 0) {
-    await showAlert("No absent students to report. All students are marked present.", { type: "info", title: "All Present" });
-    return;
-  }
-
-  const btn = document.getElementById("btn-save-absent-pdf");
-  btn.disabled = true;
-  btn.textContent = "Generating PDF...";
-
-  try {
-    const payload = {
-      examName: currentAttendanceExam.examName,
-      date: currentAttendanceExam.date,
-      session: currentAttendanceExam.session,
-      roomNo: currentAttendanceRoom.roomNo,
-      courses: currentAttendanceExam.courses || [],
-      absentStudents,
-    };
-
-    const res = await fetch(`${API}/api/attendance/absent-pdf`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify(payload),
-    });
-
-    if (!res.ok) {
-      const err = await res.json();
-      throw new Error(err.error || "PDF generation failed");
-    }
-
-    // Download the PDF blob
-    const blob = await res.blob();
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `absent_${currentAttendanceExam.examName}_Room${currentAttendanceRoom.roomNo}.pdf`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  } catch (err) {
-    await showAlert("Error generating PDF: " + err.message, { type: "error", title: "Error" });
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = `${ICONS.file} Download Absent List PDF`;
-  }
-}
-
-// ============================================================
 // ATTENDANCE PAGE
 // ============================================================
 
@@ -2083,7 +1223,7 @@ async function loadAttendancePage() {
   showSkeleton("att-exam-grid", "cards");
 
   try {
-    const res = await fetch(`${API}/api/history`, { credentials: "include" });
+    const res = await fetch(`${API}/api/history`);
     const history = await res.json();
     const grid = document.getElementById("att-exam-grid");
 
@@ -2124,7 +1264,7 @@ async function attSelectExam(allocId, examName, date, session) {
   document.getElementById("att-selected-exam-title").textContent = `${examName} — ${date} (${session})`;
 
   try {
-    const res = await fetch(`${API}/api/history/${allocId}`, { credentials: "include" });
+    const res = await fetch(`${API}/api/history/${allocId}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
 
@@ -2184,7 +1324,7 @@ async function attSelectRoom(allocId, roomNo) {
   document.getElementById("att-finalized-badge").classList.add("hidden");
 
   try {
-    const res = await fetch(`${API}/api/history/${allocId}`, { credentials: "include" });
+    const res = await fetch(`${API}/api/history/${allocId}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
 
@@ -2328,8 +1468,7 @@ async function attSaveAttendance(status) {
     const res = await fetch(`${API}/api/attendance/save`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      credentials: "include",
-      body: JSON.stringify({
+            body: JSON.stringify({
         allocationId: attSelectedAllocId,
         roomNo: attSelectedRoomNo,
         status: status || "draft",
@@ -2411,7 +1550,7 @@ async function loadReportsPage() {
   showSkeleton("rpt-exam-grid", "cards");
 
   try {
-    const res = await fetch(`${API}/api/history`, { credentials: "include" });
+    const res = await fetch(`${API}/api/history`);
     const history = await res.json();
     const grid = document.getElementById("rpt-exam-grid");
 
@@ -2448,7 +1587,7 @@ async function rptSelectExam(allocId) {
   rptSelectedAllocId = allocId;
 
   try {
-    const res = await fetch(`${API}/api/history/${allocId}`, { credentials: "include" });
+    const res = await fetch(`${API}/api/history/${allocId}`);
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
 
@@ -2656,11 +1795,6 @@ function rptBackToExams() {
   document.getElementById("rpt-view").classList.add("hidden");
 }
 
-function rptDownloadPdf() {
-  if (!rptSelectedAllocId) return;
-  openPdfPreview(`${API}/api/pdf/absent-report/${rptSelectedAllocId}`, "Absent Report PDF");
-}
-
 // Count absentees the same way the absent-report PDFs filter them, so a
 // button's count always matches the PDF it opens: per course = absent
 // students whose semester matches that course's semester; per room =
@@ -2731,59 +1865,4 @@ function renderReportDownloadButtons(data) {
   </div>`;
 
   container.innerHTML = html;
-}
-
-// ============================================================
-// PWA — Register Service Worker
-// ============================================================
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/sw.js").catch(() => {});
-}
-
-// ============================================================
-// PWA — SERVICE WORKER REGISTRATION & INSTALL PROMPT
-// ============================================================
-
-let deferredInstallPrompt = null;
-
-// Register service worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/sw.js").catch((err) => {
-      console.warn("SW registration failed:", err);
-    });
-  });
-}
-
-// Capture the install prompt before the browser dismisses it
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  showInstallBanner();
-});
-
-// If app is already installed, hide the banner
-window.addEventListener("appinstalled", () => {
-  hideInstallBanner();
-  deferredInstallPrompt = null;
-});
-
-function showInstallBanner() {
-  const banner = document.getElementById("pwa-install-banner");
-  if (banner) banner.classList.remove("hidden");
-}
-
-function hideInstallBanner() {
-  const banner = document.getElementById("pwa-install-banner");
-  if (banner) banner.classList.add("hidden");
-}
-
-async function triggerInstallPrompt() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  const { outcome } = await deferredInstallPrompt.userChoice;
-  if (outcome === "accepted") {
-    deferredInstallPrompt = null;
-    hideInstallBanner();
-  }
 }

@@ -1,13 +1,11 @@
 // Loads an allocation (exam + seating + attendance) from Postgres and
-// rebuilds it in the shape the app already uses — the same shape the old
-// Mongo Allocation document had. History, PDFs and attendance all read
-// through here, so their code does not change.
+// rebuilds it in the shape the frontend expects. History, PDFs and
+// attendance all read through here.
 //
 // Summary and attendance lists are DERIVED from the seating rows with the
 // existing builders (buildSummary / buildAttendance), never stored.
 // Only occupied seats are stored: a bench position with no row reads as
-// an empty seat, and a bench with no occupied seat is omitted, exactly
-// like the old document.
+// an empty seat, and a bench with no occupied seat is omitted, exactly as an empty seat should.
 
 const { pool } = require("../config/postgres");
 const { buildSummary, buildAttendance } = require("../services/seating");
