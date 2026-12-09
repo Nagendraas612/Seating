@@ -9,7 +9,6 @@ import History from "./pages/History.jsx";
 import NewArrangement from "./pages/NewArrangement.jsx";
 import Reports from "./pages/Reports.jsx";
 import Rooms from "./pages/Rooms.jsx";
-import logo from "../logo.png";
 
 const NAV = [
   { page: "dashboard", label: "Dashboard", icon: "building" },
@@ -127,9 +126,6 @@ function ModuleShell() {
     <div id="app">
       <aside className={`sidebar ${mobileMenuOpen ? "open" : ""}`}>
         <div className="sidebar-brand">
-          <div className="brand-icon">
-            <img src={logo} alt="AIML Logo" style={{ width: "100%", height: "100%", objectFit: "contain", borderRadius: "10px" }} />
-          </div>
           <div>
             <div className="brand-name">AIML</div>
             <div className="brand-sub">Seat Allotment</div>
