@@ -19,6 +19,7 @@ const historyRoutes = require("./routes/history");
 const attendanceRoutes = require("./routes/attendance");
 const pdfRoutes = require("./routes/pdf");
 const invigilatorRoutes = require("./features/invigilators/invigilator.routes");
+const studentSeatRoutes = require("./features/student-seat/studentSeat.routes");
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -47,6 +48,7 @@ app.use("/", historyRoutes);
 app.use("/", attendanceRoutes);
 app.use("/", pdfRoutes);
 app.use("/", invigilatorRoutes);
+app.use("/", studentSeatRoutes);
 
 // Serve the module frontend for any unmatched route.
 app.get("*", (req, res) => {
