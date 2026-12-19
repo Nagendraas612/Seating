@@ -9,6 +9,7 @@ import History from "./pages/History.jsx";
 import NewArrangement from "./pages/NewArrangement.jsx";
 import Reports from "./pages/Reports.jsx";
 import Rooms from "./pages/Rooms.jsx";
+import InvigilatorsPage from "./features/invigilators/InvigilatorsPage.jsx";
 
 const NAV = [
   { page: "dashboard", label: "Dashboard", icon: "building" },
@@ -17,6 +18,7 @@ const NAV = [
   { page: "reports", label: "Reports", icon: "chart" },
   { page: "history", label: "History", icon: "history" },
   { page: "rooms", label: "Rooms", icon: "home" },
+  { page: "invigilators", label: "Invigilators", icon: "clipboard" },
 ];
 
 function pdfErrorDetails(serverMessage) {
@@ -180,6 +182,7 @@ function ModuleShell() {
         <Reports active={page === "reports"} openPdfPreview={openPdfPreview} />
         <History active={page === "history"} openPdfPreview={openPdfPreview} />
         <Rooms active={page === "rooms"} />
+        <InvigilatorsPage active={page === "invigilators"} openPdfPreview={openPdfPreview} />
       </main>
 
       <PdfPreview pdf={pdf} onClose={() => setPdf(null)} />

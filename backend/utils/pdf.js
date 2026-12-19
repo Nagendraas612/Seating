@@ -227,13 +227,28 @@ function renderClassroom(doc, room, examName, semLabel) {
   // Layout math
   const stripGap = 18; // gap between strips
   const stripWidth = (usableWidth - stripGap * (STRIPS - 1)) / STRIPS;
-  const cellWidth = stripWidth / SEATS_PER_BENCH;
   const cellHeight = 26;
   const tableTop = doc.y;
 
   for (let s = 0; s < STRIPS; s++) {
     const stripX = margin + s * (stripWidth + stripGap);
     const benches = stripBenches[s];
+
+    // Column widths adapt to the longest USN in each seat column, so a
+    // long USN gets a wider box instead of smaller text. Total strip
+    // width stays fixed; font size stays the same for every cell.
+    doc.font("Helvetica").fontSize(9);
+    const needed = [0, 1, 2].map((c) => {
+      let widest = doc.widthOfString("4VV24CI001");
+      for (const bench of benches) {
+        const seat = bench ? [bench.left, bench.middle, bench.right][c] : null;
+        if (seat && seat.usn) widest = Math.max(widest, doc.widthOfString(seat.usn));
+      }
+      return widest + 10;
+    });
+    const neededTotal = needed.reduce((a, b) => a + b, 0);
+    const colWidths = needed.map((w) => (w / neededTotal) * stripWidth);
+    const colX = [stripX, stripX + colWidths[0], stripX + colWidths[0] + colWidths[1]];
 
     for (let r = 0; r < BENCHES_PER_STRIP; r++) {
       const cellY = tableTop + r * cellHeight;
@@ -244,7 +259,8 @@ function renderClassroom(doc, room, examName, semLabel) {
         : [null, null, null];
 
       for (let c = 0; c < SEATS_PER_BENCH; c++) {
-        const cellX = stripX + c * cellWidth;
+        const cellX = colX[c];
+        const cellWidth = colWidths[c];
 
         // Cell border
         doc

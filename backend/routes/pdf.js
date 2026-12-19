@@ -480,7 +480,7 @@ router.get("/api/pdf/notice/:id", async (req, res) => {
     let y = doc.y;
 
     // Table header
-    const headerHeight = 36;
+    const headerHeight = 44;
     doc.lineWidth(1);
     doc.rect(tableX, y, tableWidth, headerHeight).stroke();
 
@@ -490,7 +490,7 @@ router.get("/api/pdf/notice/:id", async (req, res) => {
     doc.font("Helvetica-Bold").fontSize(10);
     for (let i = 0; i < headers.length; i++) {
       doc.rect(cellX, y, colWidths[i], headerHeight).stroke();
-      doc.text(headers[i], cellX + 4, y + 6, {
+      doc.text(headers[i], cellX + 4, y + 7, {
         width: colWidths[i] - 8,
         align: "center",
         lineBreak: true,
@@ -506,10 +506,29 @@ router.get("/api/pdf/notice/:id", async (req, res) => {
       const semRows = room.semesters;
       const roomRowHeight = semRows.reduce((sum, sr) => sum + sr.height, 0);
 
-      // Check page overflow
+      // Check page overflow: repeat college + table headers on the new page.
       if (y + roomRowHeight > doc.page.height - 60) {
         doc.addPage({ layout: "portrait" });
-        y = 40;
+        writeCollegeHeader(doc);
+        doc
+          .font("Helvetica-Bold")
+          .fontSize(12)
+          .text(titleLine, margin, doc.y, { width: usableWidth, align: "center" });
+        doc.moveDown(0.8);
+        y = doc.y;
+        doc.lineWidth(1);
+        let repeatX = tableX;
+        doc.font("Helvetica-Bold").fontSize(10);
+        for (let i = 0; i < headers.length; i++) {
+          doc.rect(repeatX, y, colWidths[i], headerHeight).stroke();
+          doc.text(headers[i], repeatX + 4, y + 7, {
+            width: colWidths[i] - 8,
+            align: "center",
+            lineBreak: true,
+          });
+          repeatX += colWidths[i];
+        }
+        y += headerHeight;
       }
 
       // Room No cell (merged vertically)
@@ -715,8 +734,8 @@ router.get("/api/pdf/attendance/:id", async (req, res) => {
         doc.text("S.No", startX, y, { width: 40 });
         doc.text("USN", startX + 40, y, { width: 120 });
         doc.text("Name", startX + 160, y, { width: 180 });
-        doc.text("Batch", startX + 340, y, { width: 40 });
-        doc.text("Signature", startX + 380, y, { width: 120 });
+        doc.text("Semester", startX + 340, y, { width: 55 });
+        doc.text("Signature", startX + 400, y, { width: 100 });
         y += 18;
         doc.moveTo(startX, y).lineTo(startX + 500, y).stroke();
         y += 4;
@@ -739,7 +758,7 @@ router.get("/api/pdf/attendance/:id", async (req, res) => {
           doc.text(student.name || "—", startX + 160, y, { width: 180 });
           doc.text(student.semester || "—", startX + 340, y, { width: 40 });
           // Signature box placeholder
-          doc.rect(startX + 380, y - 2, 110, 16).stroke();
+          doc.rect(startX + 400, y - 2, 100, 16).stroke();
           y += 20;
         });
       } else {
